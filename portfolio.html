@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazil | Creative Developer Portfolio</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Fazil's personal developer portfolio showcasing skills in Python, Java, C++ and his favorite sports like Kabaddi and Volleyball.">
+    <meta name="keywords" content="Fazil, Python Developer, Java, C++, Portfolio, Kabaddi, Volleyball">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           FAZIL PORTFOLIO PREMIUM DESIGN SYSTEM
+           ========================================== */
+
+        /* 1. THEME VARIABLES & TOKENS */
+        :root {
+            /* Fonts */
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+
+            /* Transition speeds */
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Dark Theme (Default) */
+        .dark-theme {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #070a10;
+            --bg-card: rgba(17, 24, 39, 0.45);
+            --bg-card-hover: rgba(23, 37, 84, 0.55);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.3);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --accent-purple: #8b5cf6;
+            --accent-indigo: #6366f1;
+            --accent-cyan: #06b6d4;
+            --accent-pink: #ec4899;
+            
+            --glow-color-1: rgba(99, 102, 241, 0.15);
+            --glow-color-2: rgba(139, 92, 246, 0.15);
+            
+            --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --shadow-neon: 0 0 20px rgba(99, 102, 241, 0.25);
+            
+            --scrollbar-track: #070a10;
+            --scrollbar-thumb: #334155;
+            --scrollbar-thumb-hover: #475569;
+        }
+
+        /* Light Theme */
+        .light-theme {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.65);
+            --bg-card-hover: rgba(255, 255, 255, 0.85);
+            --border-color: rgba(0, 0, 0, 0.06);
+            --border-hover: rgba(99, 102, 241, 0.25);
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            
+            --accent-purple: #7c3aed;
+            --accent-indigo: #4f46e5;
+            --accent-cyan: #0891b2;
+            --accent-pink: #db2777;
+            
+            --glow-color-1: rgba(99, 102, 241, 0.05);
+            --glow-color-2: rgba(139, 92, 246, 0.05);
+            
+            --shadow-main: 0 10px 30px rgba(99, 102, 241, 0.04);
+            --shadow-card: 0 4px 20px rgba(99, 102, 241, 0.03);
+            --shadow-neon: 0 0 15px rgba(99, 102, 241, 0.15);
+            
+            --scrollbar-track: #f1f5f9;
+            --scrollbar-thumb: #cbd5e1;
+            --scrollbar-thumb-hover: #94a3b8;
+        }
+
+        /* 2. BASE & RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            border: none;
+            list-style: none;
+            text-decoration: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
+        }
+
+        /* 3. DYNAMIC BACKGROUND GLOWS */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -2;
+            pointer-events: none;
+            transition: all var(--transition-normal);
+        }
+
+        .glow-1 {
+            width: 500px;
+            height: 500px;
+            top: -150px;
+            left: -100px;
+            background: var(--glow-color-1);
+        }
+
+        .glow-2 {
+            width: 450px;
+            height: 450px;
+            bottom: -100px;
+            right: -100px;
+            background: var(--glow-color-2);
+        }
+
+        .glow-3 {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(6, 182, 212, 0.05);
+        }
+
+        /* 4. PREMIUM NAVIGATION BAR */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 8%;
+            background: rgba(var(--bg-primary), 0.7);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all var(--transition-normal);
+        }
+
+        #main-header.scrolled {
+            padding: 12px 8%;
+            box-shadow: var(--shadow-main);
+            background: rgba(var(--bg-primary), 0.85);
+        }
+
+        /* Logo Design */
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logo-name {
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 4px;
+        }
+
+        .bracket {
+            color: var(--accent-cyan);
+            font-weight: 500;
+            transition: transform var(--transition-fast);
+        }
+
+        .logo:hover .bracket {
+            transform: scale(1.15);
+            color: var(--accent-purple);
+        }
+
+        /* Navigation Links */
+        #navbar {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+            border-radius: 4px;
+            transition: width var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        /* Header Action Elements */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Theme Toggle Button */
+        .theme-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-hover);
+            color: var(--accent-cyan);
+        }
+
+        /* CTA Navigation button */
+        .cta-nav {
+            padding: 10px 24px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+            transition: all var(--transition-fast);
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Mobile Toggle Hamburger */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Mobile Nav Overlay */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            z-index: 999;
+            transform: translateY(-100%);
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .mobile-nav-overlay.open {
+            transform: translateY(0);
+        }
+
+        .mobile-link {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+        }
+
+        .mobile-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* 5. HERO SECTION */
+        .hero-section {
+            min-height: 100vh;
+            padding: 120px 8% 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.05);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .typing-target {
+            color: var(--accent-cyan);
+            min-width: 20px;
+        }
+
+        .typed-cursor {
+            animation: cursor-blink 0.8s infinite;
+            color: var(--accent-cyan);
+        }
+
+        @keyframes cursor-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        /* Button UI Components */
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+        }
+
+        /* Hero Graphic elements */
+        .hero-graphic {
+            flex: 0.9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 400px;
+        }
+
+        /* Rotating 3D Graphic Cube */
+        .graphic-cube-wrapper {
+            perspective: 1000px;
+        }
+
+        .graphic-cube {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cube-spin 15s linear infinite;
+        }
+
+        .face {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 2px solid var(--accent-indigo);
+            background: rgba(11, 15, 25, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            box-shadow: inset 0 0 25px rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+        }
+
+        /* Cube Face Transformations */
+        .face.front { transform: translateZ(70px); }
+        .face.back { transform: rotateY(180deg) translateZ(70px); }
+        .face.left { transform: rotateY(-90deg) translateZ(70px); }
+        .face.right { transform: rotateY(90deg) translateZ(70px); }
+        .face.top { transform: rotateX(90deg) translateZ(70px); }
+        .face.bottom { transform: rotateX(-90deg) translateZ(70px); }
+
+        @keyframes cube-spin {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        .graphic-shadow {
+            position: absolute;
+            width: 180px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            bottom: 20px;
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: shadow-pulsate 5s infinite ease-in-out;
+        }
+
+        @keyframes shadow-pulsate {
+            0%, 100% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Floating Badges */
+        .coding-badge {
+            position: absolute;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid var(--border-color);
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-card);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .badge-python {
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+            border-color: rgba(254, 204, 35, 0.3);
+            color: #ffde57;
+        }
+
+        .badge-java {
+            bottom: 18%;
+            right: 5%;
+            animation-delay: 1.5s;
+            border-color: rgba(230, 26, 40, 0.3);
+            color: #ea2d2e;
+        }
+
+        .badge-cpp {
+            top: 20%;
+            right: 15%;
+            animation-delay: 0.8s;
+            border-color: rgba(0, 89, 156, 0.3);
+            color: #004482;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* 6. GENERAL SECTION STYLING */
+        section {
+            padding: 100px 8%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+
+        /* 7. ABOUT SECTION */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-main);
+        }
+
+        .about-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        /* 8. TECHNICAL SKILLS SECTION */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 35px 30px;
+            text-align: left;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition-slow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-icon-wrap {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(var(--bg-primary), 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            transition: all var(--transition-fast);
+        }
+
+        .skill-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .skill-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        /* Skill Custom Colors & Glows */
+        .skill-card.python:hover {
+            border-color: rgba(254, 204, 35, 0.4);
+            box-shadow: 0 10px 25px rgba(254, 204, 35, 0.08);
+        }
+        .skill-card.python .skill-icon-wrap {
+            color: #ffde57;
+            background: rgba(254, 204, 35, 0.1);
+        }
+
+        .skill-card.java:hover {
+            border-color: rgba(230, 26, 40, 0.4);
+            box-shadow: 0 10px 25px rgba(230, 26, 40, 0.08);
+        }
+        .skill-card.java .skill-icon-wrap {
+            color: #ea2d2e;
+            background: rgba(230, 26, 40, 0.1);
+        }
+
+        .skill-card.cpp:hover {
+            border-color: rgba(0, 89, 156, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 89, 156, 0.08);
+        }
+        .skill-card.cpp .skill-icon-wrap {
+            color: #00599c;
+            background: rgba(0, 89, 156, 0.1);
+        }
+        .cpp-icon-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Skill Progress Bars */
+        .skill-progress-container {
+            margin-bottom: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+            transition: width 1.5s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tags li {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+
+
+        /* 9. FAVORITE GAMES SECTION */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition-slow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-main);
+        }
+
+        .game-visual {
+            height: 220px;
+            position: relative;
+            background: #070a10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .game-glow {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, rgba(99, 102, 241, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(10px);
+        }
+
+        .game-svg {
+            width: 110px;
+            height: 110px;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));
+        }
+
+        /* Specific SVG animations */
+        .pulse-element {
+            animation: simple-pulse 2s infinite ease-in-out;
+        }
+        .pulse-element-alt {
+            animation: simple-pulse 2s infinite ease-in-out;
+            animation-delay: 1s;
+        }
+        .rotate-element {
+            animation: rotate 12s linear infinite;
+            transform-origin: center;
+        }
+
+        @keyframes simple-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.25); opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .game-overlay-details {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 3;
+        }
+
+        .sport-badge {
+            padding: 4px 10px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .game-info {
+            padding: 35px;
+            text-align: left;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .game-quote {
+            font-style: italic;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .game-details {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* 10. CONTACT SECTION */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            max-width: 1050px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+            text-align: left;
+        }
+
+        .contact-form h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(var(--bg-primary), 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-group textarea {
+            resize: none;
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 20px;
+            top: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: all var(--transition-fast);
+            font-size: 0.95rem;
+        }
+
+        /* Floating Label Animation */
+        .form-group input:focus ~ label,
+        .form-group input:not(:placeholder-shown) ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:not(:placeholder-shown) ~ label {
+            top: -10px;
+            left: 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0 8px;
+            background: var(--bg-primary);
+            color: var(--accent-cyan);
+            border-radius: 4px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
+        }
+
+        /* Hide native placeholder text */
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: transparent;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px 0;
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+            border-radius: 12px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Social Panel styling */
+        .social-panel {
+            text-align: left;
+        }
+
+        .social-panel h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .social-panel p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .social-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition-fast);
+        }
+
+        .social-card:hover {
+            transform: translateX(6px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-main);
+        }
+
+        .social-icon {
+            font-size: 1.6rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .social-meta h4 {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .social-meta span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Individual Social Media styling overrides */
+        .social-card.whatsapp:hover .social-icon {
+            background: #25d366;
+            color: #ffffff;
+        }
+        .social-card.whatsapp .social-icon {
+            background: rgba(37, 211, 102, 0.1);
+            color: #25d366;
+        }
+
+        .social-card.instagram:hover .social-icon {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #ffffff;
+        }
+        .social-card.instagram .social-icon {
+            background: rgba(220, 39, 67, 0.1);
+            color: #dc2743;
+        }
+
+        .social-card.email:hover .social-icon {
+            background: #ea4335;
+            color: #ffffff;
+        }
+        .social-card.email .social-icon {
+            background: rgba(234, 67, 53, 0.1);
+            color: #ea4335;
+        }
+
+        /* 11. FOOTER STYLING */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 60px 8% 40px 8%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo .bracket {
+            color: var(--accent-cyan);
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 25px 0;
+        }
+
+        .copyright {
+            font-size: 0.85rem !important;
+        }
+
+        /* 12. TOAST NOTIFICATION STYLING */
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 28px;
+            border-radius: 12px;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(100px);
+            opacity: 0;
+            z-index: 9999;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* 13. RESPONSIVE MEDIA QUERIES */
+        @media(max-width: 1024px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .games-container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                max-width: 600px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            #main-header {
+                padding: 15px 5%;
+            }
+            
+            #navbar {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .header-actions {
+                display: none;
+            }
+            
+            .hero-section {
+                flex-direction: column-reverse;
+                padding-top: 100px;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .hero-content {
+                align-items: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-graphic {
+                height: 300px;
+                width: 100%;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+            
+            section {
+                padding: 80px 5%;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <!-- Background Elements -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+    
+    <!-- Navigation Bar -->
+    <header id="main-header">
+        <div class="logo">
+            <span class="bracket">&lt;</span>
+            <span class="logo-name">Fazil</span>
+            <span class="bracket">/&gt;</span>
+        </div>
+        <nav id="navbar">
+            <a href="#hero" class="nav-link active" id="nav-hero-lnk">Home</a>
+            <a href="#about" class="nav-link" id="nav-about-lnk">About</a>
+            <a href="#skills" class="nav-link" id="nav-skills-lnk">Skills</a>
+            <a href="#games" class="nav-link" id="nav-games-lnk">Interests</a>
+            <a href="#contact" class="nav-link" id="nav-contact-lnk">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="#contact" class="cta-nav" id="cta-nav-btn">Hire Me</a>
+        </div>
+        <button id="mobile-menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav">
+        <a href="#hero" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#games" class="mobile-link">Interests</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span> Available for Projects
+            </div>
+            <h1 class="hero-title">
+                Hi, I am <span class="gradient-text">Fazil</span>
+            </h1>
+            <h2 class="hero-subtitle">
+                I code in <span id="typing-text" class="typing-target"></span><span class="typed-cursor">|</span>
+            </h2>
+            <p class="hero-description">
+                Passionate developer specializing in Python, Java, and C++. Building efficient solutions while pursuing fitness and team spirit through Kabaddi and Volleyball.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary" id="hero-contact-btn">
+                    <span>Get In Touch</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-graphic">
+            <div class="coding-badge badge-python"><i class="fa-brands fa-python"></i> Python</div>
+            <div class="coding-badge badge-java"><i class="fa-brands fa-java"></i> Java</div>
+            <div class="coding-badge badge-cpp"><code>C++</code></div>
+            <div class="graphic-cube-wrapper">
+                <div class="graphic-cube">
+                    <div class="face front">&lt;/&gt;</div>
+                    <div class="face back">{}</div>
+                    <div class="face right">[]</div>
+                    <div class="face left">()</div>
+                    <div class="face top">#</div>
+                    <div class="face bottom">//</div>
+                </div>
+            </div>
+            <div class="graphic-shadow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-header">
+            <span class="section-tag">01 / Profile</span>
+            <h2 class="section-title">About Me</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card intro-card">
+                <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                <h3>Who I Am</h3>
+                <p>I am a computer science enthusiast who loves coding and problem-solving. Writing clean, efficient logic is what excites me the most, whether it's structural backend engineering in Java, prototyping in Python, or close-to-metal optimization in C++.</p>
+            </div>
+            <div class="about-card sports-card">
+                <div class="card-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                <h3>Off-Screen Life</h3>
+                <p>When I'm not writing code, you will find me on the sports field. I actively play Kabaddi and Volleyball. Sports teach me team cooperation, swift decisions under pressure, and physical resilience — qualities that directly translate back into my programming work.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="section-header">
+            <span class="section-tag">02 / Expertise</span>
+            <h2 class="section-title">Technical Arsenal</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="skills-grid">
+            <!-- Python Card -->
+            <div class="skill-card python" data-skill="python">
+                <div class="skill-icon-wrap">
+                    <i class="fa-brands fa-python"></i>
+                </div>
+                <h3>Python</h3>
+                <p class="skill-desc">Dynamic scripting, data analysis, automation, and machine learning structures.</p>
+                <div class="skill-progress-container">
+                    <div class="progress-info">
+                        <span>Proficiency</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 0%;" data-width="90%"></div>
+                    </div>
+                </div>
+                <ul class="skill-tags">
+                    <li>Automation</li>
+                    <li>OOP</li>
+                    <li>Data Analysis</li>
+                </ul>
+            </div>
+
+            <!-- Java Card -->
+            <div class="skill-card java" data-skill="java">
+                <div class="skill-icon-wrap">
+                    <i class="fa-brands fa-java"></i>
+                </div>
+                <h3>Java</h3>
+                <p class="skill-desc">Robust enterprise applications, object-oriented concepts, and multithreaded systems.</p>
+                <div class="skill-progress-container">
+                    <div class="progress-info">
+                        <span>Proficiency</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 0%;" data-width="85%"></div>
+                    </div>
+                </div>
+                <ul class="skill-tags">
+                    <li>OOP Architecture</li>
+                    <li>Multithreading</li>
+                    <li>Collections Framework</li>
+                </ul>
+            </div>
+
+            <!-- C++ Card -->
+            <div class="skill-card cpp" data-skill="cpp">
+                <div class="skill-icon-wrap">
+                    <span class="cpp-icon-text">C++</span>
+                </div>
+                <h3>C++</h3>
+                <p class="skill-desc">High-performance systems, low-level memory handling, and competitive programming.</p>
+                <div class="skill-progress-container">
+                    <div class="progress-info">
+                        <span>Proficiency</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 0%;" data-width="80%"></div>
+                    </div>
+                </div>
+                <ul class="skill-tags">
+                    <li>Data Structures</li>
+                    <li>Memory Mgmt</li>
+                    <li>STL</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorite Games Section -->
+    <section id="games" class="games-section">
+        <div class="section-header">
+            <span class="section-tag">03 / Passions</span>
+            <h2 class="section-title">Favorite Games</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="games-container">
+            <!-- Kabaddi Card -->
+            <div class="game-card kabaddi">
+                <div class="game-visual">
+                    <div class="game-glow"></div>
+                    <div class="game-overlay-details">
+                        <span class="sport-badge">Team Sport</span>
+                    </div>
+                    <!-- Aesthetic vector graphic for Kabaddi -->
+                    <svg viewBox="0 0 100 100" class="game-svg">
+                        <defs>
+                            <linearGradient id="gradient-kabaddi" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff7b00" />
+                                <stop offset="100%" stop-color="#ff007f" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Stylized field rings -->
+                        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="2" />
+                        <line x1="50" y1="10" x2="50" y2="90" stroke="rgba(255, 255, 255, 0.2)" stroke-dasharray="2 2" />
+                        <!-- Stylized players reaching out -->
+                        <g transform="translate(30, 50)">
+                            <circle cx="0" cy="0" r="6" fill="url(#gradient-kabaddi)" class="pulse-element" />
+                            <path d="M-6,10 Q0,5 6,10" stroke="url(#gradient-kabaddi)" stroke-width="2" fill="none" />
+                        </g>
+                        <g transform="translate(70, 45)">
+                            <circle cx="0" cy="0" r="6" fill="#00f2fe" class="pulse-element-alt" />
+                            <path d="M-6,10 Q0,5 6,10" stroke="#00f2fe" stroke-width="2" fill="none" />
+                        </g>
+                        <path d="M36,50 L64,45" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="1 1" />
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Kabaddi</h3>
+                    <p class="game-quote">"Strength, speed, and standard breath control."</p>
+                    <p class="game-details">Kabaddi keeps me connected to my roots. It requires explosive speed, tactical breath holds (cant), and tremendous agility. Being a raider challenges me to make split-second decisions against multiple defenders, keeping my reflexes sharp.</p>
+                </div>
+            </div>
+
+            <!-- Volleyball Card -->
+            <div class="game-card volleyball">
+                <div class="game-visual">
+                    <div class="game-glow"></div>
+                    <div class="game-overlay-details">
+                        <span class="sport-badge">Aerial Sport</span>
+                    </div>
+                    <!-- Aesthetic vector graphic for Volleyball -->
+                    <svg viewBox="0 0 100 100" class="game-svg">
+                        <defs>
+                            <linearGradient id="gradient-volley" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe" />
+                                <stop offset="100%" stop-color="#4facfe" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Stylized court background -->
+                        <polygon points="10,80 50,60 90,80 50,95" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1.5" />
+                        <!-- Volleyball network post -->
+                        <line x1="50" y1="40" x2="50" y2="75" stroke="#ffffff" stroke-width="2" />
+                        <line x1="30" y1="45" x2="70" y2="45" stroke="rgba(255, 255, 255, 0.4)" stroke-width="4" stroke-dasharray="1 1" />
+                        <!-- Volleyball moving with arc -->
+                        <path d="M25,25 Q45,10 65,30" fill="none" stroke="rgba(255, 255, 255, 0.2)" stroke-dasharray="3 3" />
+                        <g transform="translate(65, 30)">
+                            <circle cx="0" cy="0" r="8" fill="url(#gradient-volley)" class="rotate-element" />
+                            <!-- Volley lines inside -->
+                            <path d="M-6,-4 C-2,-2 2,-2 6,-4 M-8,0 C-2,1 2,1 8,0 M-6,4 C-2,2 2,2 6,4" stroke="#000000" stroke-width="0.8" fill="none" opacity="0.3" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="game-info">
+                    <h3>Volleyball</h3>
+                    <p class="game-quote">"Defy gravity, coordinate, and spike."</p>
+                    <p class="game-details">Volleyball is all about communication and flight. A perfect set-and-spike demands flawless team coordination and vertical leaps. It teaches me timing and teaches how to trust my teammates, fostering a highly collaborative mindset.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <span class="section-tag">04 / Contact</span>
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <form id="contact-form" class="contact-form" onsubmit="handleContactSubmit(event)">
+                <h3>Send Me A Message</h3>
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    <label for="name">Your Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    <label for="email">Your Email</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" placeholder="Write your message here..." rows="5" required></textarea>
+                    <label for="message">Message</label>
+                </div>
+                <button type="submit" class="btn btn-submit">
+                    <span>Send Message</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+
+            <!-- Social Links Panel -->
+            <div class="social-panel">
+                <h3>Connect Instantly</h3>
+                <p>Feel free to reach out for project inquiries, collaboration, or just a chat about code or sports!</p>
+                
+                <div class="social-grid">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/919876543210" target="_blank" class="social-card whatsapp" aria-label="WhatsApp">
+                        <div class="social-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="social-meta">
+                            <h4>WhatsApp</h4>
+                            <span>Direct Chat</span>
+                        </div>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/" target="_blank" class="social-card instagram" aria-label="Instagram">
+                        <div class="social-icon"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="social-meta">
+                            <h4>Instagram</h4>
+                            <span>Follow / DM</span>
+                        </div>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:fazilfazil0120@gmail.com" class="social-card email" aria-label="Email">
+                        <div class="social-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="social-meta">
+                            <h4>Email</h4>
+                            <span>fazilfazil0120@gmail.com</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="bracket">&lt;</span>Fazil<span class="bracket">/&gt;</span>
+            </div>
+            <p>Designed and crafted with passion.</p>
+            <div class="footer-divider"></div>
+            <p class="copyright">&copy; 2026 Fazil. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast-notification"></div>
+
+    <!-- Script Content -->
+    <script>
+        /* ==========================================
+           FAZIL PORTFOLIO INTERACTIVE LOGIC (JS)
+           ========================================== */
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. TYPING ANIMATION
+            const typingText = document.getElementById('typing-text');
+            const roles = ['Python Developer', 'Java Engineer', 'C++ Programmer', 'Sports Enthusiast'];
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+
+            function type() {
+                const currentRole = roles[roleIndex];
+                
+                if (isDeleting) {
+                    typingText.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                    typingSpeed = 50; // faster deletion
+                } else {
+                    typingText.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                    typingSpeed = 150; // regular typing
+                }
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    isDeleting = true;
+                    typingSpeed = 2000; // pause at end
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typingSpeed = 500; // pause before typing next
+                }
+
+                setTimeout(type, typingSpeed);
+            }
+            
+            if (typingText) {
+                type();
+            }
+
+
+            // 2. THEME SWITCHER (DARK / LIGHT MODE)
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Check saved theme or default to dark
+            const savedTheme = localStorage.getItem('theme') || 'dark-theme';
+            document.body.className = savedTheme;
+            updateThemeIcon(savedTheme);
+
+            themeToggle.addEventListener('click', () => {
+                if (document.body.classList.contains('dark-theme')) {
+                    document.body.className = 'light-theme';
+                    localStorage.setItem('theme', 'light-theme');
+                    updateThemeIcon('light-theme');
+                    showToast('☀️ Switched to Light Mode');
+                } else {
+                    document.body.className = 'dark-theme';
+                    localStorage.setItem('theme', 'dark-theme');
+                    updateThemeIcon('dark-theme');
+                    showToast('🌙 Switched to Dark Mode');
+                }
+            });
+
+            function updateThemeIcon(theme) {
+                if (theme === 'light-theme') {
+                    themeIcon.className = 'fa-solid fa-sun';
+                } else {
+                    themeIcon.className = 'fa-solid fa-moon';
+                }
+            }
+
+
+
+
+
+            // 3. SCROLL EVENTS & NAVIGATION SPY
+            const header = document.getElementById('main-header');
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                // Sticky Header effect
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                // Section Spy to highlight navbar links
+                let currentSectionId = '';
+                sections.forEach(sec => {
+                    const sectionTop = sec.offsetTop;
+                    const sectionHeight = sec.clientHeight;
+                    // Adjust scroll checkpoint
+                    if (window.scrollY >= (sectionTop - 150)) {
+                        currentSectionId = sec.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+
+            // 4. INTERSECTION OBSERVER FOR SKILL PROGRESS BARS
+            const skillCardElements = document.querySelectorAll('.skill-card');
+            const progressObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const fillBar = entry.target.querySelector('.progress-bar-fill');
+                        if (fillBar) {
+                            const targetWidth = fillBar.getAttribute('data-width');
+                            fillBar.style.width = targetWidth;
+                        }
+                        progressObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            skillCardElements.forEach(card => {
+                progressObserver.observe(card);
+            });
+
+
+            // 5. MOBILE NAVIGATION OVERLAY
+            const menuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const menuIcon = menuToggle.querySelector('i');
+
+            menuToggle.addEventListener('click', () => {
+                mobileNav.classList.toggle('open');
+                if (mobileNav.classList.contains('open')) {
+                    menuIcon.className = 'fa-solid fa-xmark';
+                } else {
+                    menuIcon.className = 'fa-solid fa-bars';
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('open');
+                    menuIcon.className = 'fa-solid fa-bars';
+                });
+            });
+        });
+
+        // 6. CONTACT FORM SUBMISSION
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const msgInput = document.getElementById('message');
+
+            // Simulate sending progress
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const btnText = submitBtn.querySelector('span');
+            const btnIcon = submitBtn.querySelector('i');
+            
+            btnText.textContent = 'Sending...';
+            btnIcon.className = 'fa-solid fa-spinner fa-spin';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                // Reset button
+                btnText.textContent = 'Send Message';
+                btnIcon.className = 'fa-solid fa-paper-plane';
+                submitBtn.disabled = false;
+
+                // Clear values
+                nameInput.value = '';
+                emailInput.value = '';
+                msgInput.value = '';
+
+                // Toast success message
+                showToast('✉️ Message sent successfully! Thank you.');
+            }, 1200);
+        }
+
+        // 7. TOAST SYSTEM
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10b981;"></i> ${message}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
